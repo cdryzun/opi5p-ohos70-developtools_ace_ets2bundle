@@ -1,0 +1,183 @@
+/*
+ * Copyright (c) 2025 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import * as path from 'path';
+import { PluginTester } from '../../../../utils/plugin-tester';
+import { mockBuildConfig } from '../../../../utils/artkts-config';
+import { getRootPath, MOCK_ENTRY_DIR_PATH } from '../../../../utils/path-config';
+import { parseDumpSrc } from '../../../../utils/parse-string';
+import { uiNoRecheck, recheck, beforeUINoRecheck } from '../../../../utils/plugins';
+import { BuildConfig, PluginTestContext } from '../../../../utils/shared-types';
+import { dumpGetterSetter, GetSetDumper, dumpConstructor, dumpAnnotation } from '../../../../utils/simplify-dump';
+import { uiTransform } from '../../../../../ui-plugins';
+import { Plugins } from '../../../../../common/plugin-context';
+
+const STORAGEPROP_DIR_PATH: string = 'decorators/storageprop-ref';
+
+const buildConfig: BuildConfig = mockBuildConfig();
+buildConfig.compileFiles = [
+    path.resolve(getRootPath(), MOCK_ENTRY_DIR_PATH, STORAGEPROP_DIR_PATH, 'storageprop-ref-primitive-type.ets'),
+];
+
+const storagePropTransform: Plugins = {
+    name: 'parsedTrans',
+    parsed: uiTransform().parsed,
+}
+
+const pluginTester = new PluginTester('test @StoragePropRef primitive type transform', buildConfig);
+
+const expectedScript: string = `
+import { MemoIntrinsic as MemoIntrinsic } from "arkui.incremental.annotation";
+
+import { STATE_MGMT_FACTORY as STATE_MGMT_FACTORY } from "arkui.stateManagement.decorator";
+
+import { IStoragePropRefDecoratedVariable as IStoragePropRefDecoratedVariable } from "arkui.stateManagement.decorator";
+
+import { Memo as Memo } from "arkui.incremental.annotation";
+
+import { CustomComponent as CustomComponent } from "arkui.component.customComponent";
+
+import { Builder as Builder } from "arkui.component.builder";
+
+import { LocalStorage as LocalStorage } from "arkui.stateManagement.storage.localStorage";
+
+import { ComponentBuilder as ComponentBuilder } from "arkui.component.builder";
+
+import { Component as Component } from "@ohos.arkui.component";
+
+import { StoragePropRef as StoragePropRef } from "@ohos.arkui.stateManagement";
+
+function main() {}
+
+@Component() final struct MyStateSample extends CustomComponent<MyStateSample, __Options_MyStateSample> {
+  public __initializeStruct(initializers: (__Options_MyStateSample | undefined), @Memo() content: ((()=> void) | undefined)): void {
+    this.__backing_numB = STATE_MGMT_FACTORY.makeStoragePropRef<number>(this, "Prop1", "numB", 43);
+    this.__backing_stringB = STATE_MGMT_FACTORY.makeStoragePropRef<string>(this, "Prop2", "stringB", "BB");
+    this.__backing_booleanB = STATE_MGMT_FACTORY.makeStoragePropRef<boolean>(this, "Prop3", "booleanB", false);
+    this.__backing_undefinedB = STATE_MGMT_FACTORY.makeStoragePropRef<undefined>(this, "Prop4", "undefinedB", undefined);
+    this.__backing_nullB = STATE_MGMT_FACTORY.makeStoragePropRef<null>(this, "Prop5", "nullB", null);
+  }
+
+  public __updateStruct(initializers: (__Options_MyStateSample | undefined)): void {}
+
+  public resetStateVarsOnReuse(initializers: (__Options_MyStateSample | undefined)): void {
+    this.__backing_numB!.resetOnReuse();
+    this.__backing_stringB!.resetOnReuse();
+    this.__backing_booleanB!.resetOnReuse();
+    this.__backing_undefinedB!.resetOnReuse();
+    this.__backing_nullB!.resetOnReuse();
+  }
+  @MemoIntrinsic() 
+  public static _invoke(style: (@Memo() ((instance: MyStateSample)=> void) | undefined), initializers: ((()=> __Options_MyStateSample) | undefined), storage: ((()=> LocalStorage) | undefined), reuseId: (string | undefined), @Memo() content: ((()=> void) | undefined)): void {
+    CustomComponent._invokeImpl<MyStateSample, __Options_MyStateSample>(style, ((): MyStateSample => {
+      return new MyStateSample(false, ({let gensym___<some_random_number> = storage;
+      (((gensym___<some_random_number>) == (null)) ? undefined : gensym___<some_random_number>())}));
+    }), initializers, reuseId, content);
+  }
+  @ComponentBuilder() 
+  public static $_invoke(initializers?: __Options_MyStateSample, storage?: LocalStorage, @Builder() content?: (()=> void)): MyStateSample {
+    throw new Error("Declare interface");
+  }
+  private __backing_numB?: IStoragePropRefDecoratedVariable<number>;
+
+  public get numB(): number {
+    return this.__backing_numB!.get();
+  }
+
+  public set numB(value: number) {
+    this.__backing_numB!.set(value);
+  }
+
+  private __backing_stringB?: IStoragePropRefDecoratedVariable<string>;
+
+  public get stringB(): string {
+    return this.__backing_stringB!.get();
+  }
+
+  public set stringB(value: string) {
+    this.__backing_stringB!.set(value);
+  }
+
+  private __backing_booleanB?: IStoragePropRefDecoratedVariable<boolean>;
+
+  public get booleanB(): boolean {
+    return this.__backing_booleanB!.get();
+  }
+
+  public set booleanB(value: boolean) {
+    this.__backing_booleanB!.set(value);
+  }
+
+  private __backing_undefinedB?: IStoragePropRefDecoratedVariable<undefined>;
+
+  public get undefinedB(): undefined {
+    return this.__backing_undefinedB!.get();
+  }
+
+  public set undefinedB(value: undefined) {
+    this.__backing_undefinedB!.set(value);
+  }
+
+  private __backing_nullB?: IStoragePropRefDecoratedVariable<null>;
+
+  public get nullB(): null {
+    return this.__backing_nullB!.get();
+  }
+
+  public set nullB(value: null) {
+    this.__backing_nullB!.set(value);
+  }
+  @Memo() 
+  public build() {}
+  ${dumpConstructor()}
+  static {
+  }
+}
+
+@Component() class __Options_MyStateSample {
+  @StoragePropRef({value:"Prop1"}) public numB?: number;
+  public __backing_numB?: IStoragePropRefDecoratedVariable<number>;
+  public __options_has_numB?: boolean;
+  @StoragePropRef({value:"Prop2"}) public stringB?: string;
+  public __backing_stringB?: IStoragePropRefDecoratedVariable<string>;
+  public __options_has_stringB?: boolean;
+  @StoragePropRef({value:"Prop3"}) public booleanB?: boolean;
+  public __backing_booleanB?: IStoragePropRefDecoratedVariable<boolean>;
+  public __options_has_booleanB?: boolean;
+  @StoragePropRef({value:"Prop4"}) public undefinedB?: undefined;
+  public __backing_undefinedB?: IStoragePropRefDecoratedVariable<undefined>;
+  public __options_has_undefinedB?: boolean;
+  @StoragePropRef({value:"Prop5"}) public nullB?: null;
+  public __backing_nullB?: IStoragePropRefDecoratedVariable<null>;
+  public __options_has_nullB?: boolean;
+  public constructor() {}
+  
+}
+`;
+
+function testStoragePropTransformer(this: PluginTestContext): void {
+    expect(parseDumpSrc(this.scriptSnapshot ?? '')).toBe(parseDumpSrc(expectedScript));
+}
+
+pluginTester.run(
+    'test @StoragePropRef primitive type transform',
+    [storagePropTransform, beforeUINoRecheck, uiNoRecheck, recheck],
+    {
+        'checked:ui-no-recheck': [testStoragePropTransformer],
+    },
+    {
+        stopAfter: 'checked',
+    }
+);

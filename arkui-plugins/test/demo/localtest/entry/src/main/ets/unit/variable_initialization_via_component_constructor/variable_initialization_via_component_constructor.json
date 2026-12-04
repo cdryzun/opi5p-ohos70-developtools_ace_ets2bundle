@@ -1,0 +1,13 @@
+{
+  "variable_initialization_via_component_constructor_1": {
+    "messages": [
+      {
+        "message": "'@Require' decorated 'count1' must be initialized through the component constructor.",
+        "position": {
+          "line": 35,
+          "column": 7
+        }
+      }
+    ]
+  }
+}
