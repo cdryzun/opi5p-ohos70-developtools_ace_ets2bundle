@@ -6,8 +6,6 @@
   "deprecated": false,
   "description": "## Description",
   "devDependencies": {
-    "@idlizer/core": "2.2.2+devel",
-    "@idlizer/rimraf": "2.2.2+devel",
     "@types/json5": "^2.2.0",
     "@types/node": "^18.19.127",
     "commander": "^10.0.0",
